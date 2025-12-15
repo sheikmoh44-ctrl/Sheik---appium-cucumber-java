@@ -17,7 +17,7 @@ public class LoingSteps {
 
 	@Given("the mobile application is launched")
 	public void the_mobile_application_is_launched() {
-		
+		//app launched via hooks
 	}
 	@When("the user signs in using valid credentials")
 	public void the_user_signs_in_using_valid_credentials() {

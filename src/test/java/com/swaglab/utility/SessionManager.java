@@ -30,12 +30,19 @@ public class SessionManager {
 
 		String execution = PropertyReader.getProperty("execution");
 
-		
-		if (execution.equalsIgnoreCase("local")) {
+		switch (execution) {
+		case "local":
 			startLocalSession();
-		}else {
+			break;
+
+		case "cloud":
 			startCloudSession();
+			break;
+		default:
+			System.out.println("Invalid Selection");
+			break;
 		}
+		
 	}
 
 	private static void startLocalSession() throws MalformedURLException {
@@ -47,29 +54,29 @@ public class SessionManager {
 		caps.setCapability("appium:platformVersion", PropertyReader.getProperty("local.platformVersion"));
 		caps.setCapability("appium:appPackage", PropertyReader.getProperty("local.appPackage"));
 		caps.setCapability("appium:appActivity", PropertyReader.getProperty("local.appActivity"));
-		caps.setCapability("appium:app", System.getProperty("user.dir") + "/" + PropertyReader.getProperty("local.appPath"));
+		caps.setCapability("appium:app",
+				System.getProperty("user.dir") + "/" + PropertyReader.getProperty("local.appPath"));
 		caps.setCapability("appium:fullReset", true);
 
 		driver = new AndroidDriver(URI.create((PropertyReader.getProperty("local.server"))).toURL(), caps);
 	}
-	
-	 private static void startCloudSession() throws MalformedURLException {
-		 	UiAutomator2Options caps = new UiAutomator2Options();
-	        caps.setCapability("appium:deviceName", PropertyReader.getProperty("bs.device"));
-	        caps.setCapability("appium:platformVersion", PropertyReader.getProperty("bs.osVersion"));
-	        caps.setCapability("appium:app", PropertyReader.getProperty("bs.app"));
-	        
-	        String cloudUrl = "https://" +
-	                PropertyReader.getProperty("bs.username") + ":" +
-	                PropertyReader.getProperty("bs.accessKey") + "@" +
-	                PropertyReader.getProperty("bs.server") + "/wd/hub";
 
-	        driver = new AndroidDriver(URI.create((cloudUrl)).toURL(), caps);
-	    }
+	private static void startCloudSession() throws MalformedURLException {
+		UiAutomator2Options caps = new UiAutomator2Options();
+		caps.setCapability("appium:deviceName", PropertyReader.getProperty("bs.device"));
+		caps.setCapability("appium:platformVersion", PropertyReader.getProperty("bs.osVersion"));
+		caps.setCapability("appium:app", PropertyReader.getProperty("bs.app"));
+
+		String cloudUrl = "https://" + PropertyReader.getProperty("bs.username") + ":"
+				+ PropertyReader.getProperty("bs.accessKey") + "@" + PropertyReader.getProperty("bs.server")
+				+ "/wd/hub";
+
+		driver = new AndroidDriver(URI.create((cloudUrl)).toURL(), caps);
+	}
 
 	public static void terminateDriver() {
 		if (driver != null) {
-		    driver.quit();
+			driver.quit();
 		}
 	}
 
@@ -91,13 +98,13 @@ public class SessionManager {
 
 		sequence.addAction(pointerInput.createPointerMove(Duration.ofSeconds(1), Origin.viewport(), centerx, startY));
 		sequence.addAction(pointerInput.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-		sequence.addAction(new Pause(pointerInput,Duration.ofMillis(200)));
+		sequence.addAction(new Pause(pointerInput, Duration.ofMillis(200)));
 		sequence.addAction(pointerInput.createPointerMove(Duration.ofMillis(600), Origin.viewport(), centerx, endY));
 		sequence.addAction(pointerInput.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
 
 		RemoteWebDriver remoteWebdriver = (RemoteWebDriver) driver;
 		remoteWebdriver.perform(Arrays.asList(sequence));
-		
+
 	}
 
 	public WebElement visibilityOfElement(String xpath) {

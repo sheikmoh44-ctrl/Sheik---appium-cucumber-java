@@ -41,3 +41,8 @@ The test covers the following end-to-end user journey:
 9. Fill in the required checkout details
 10. Complete the purchase
 11. Verify the order confirmation message
+
+---
+
+### Reports
+- Cucumber HTML report generated at: target/cucumber-report.html
