@@ -1,0 +1,16 @@
+com\swaglab\stepdefinitions\LoingSteps.class
+com\swaglab\hooks\ScenarioHooks.class
+com\swaglab\utility\OSUtils.class
+com\swaglab\pages\CartPage.class
+com\swaglab\stepdefinitions\ProductSteps.class
+com\swaglab\testrunner\LocalSwagflowTestRunner.class
+com\swaglab\pages\ProductsPage.class
+com\swaglab\utility\SessionManager.class
+com\swaglab\utility\ActionMethods.class
+com\swaglab\utility\PropertyReader.class
+com\swaglab\testrunner\AndroidSwagflowTestRunner.class
+com\swaglab\pages\CheckoutPage.class
+com\swaglab\pages\LoginPage.class
+com\swaglab\stepdefinitions\CartSteps.class
+com\swaglab\stepdefinitions\CheckoutSteps.class
+com\swaglab\testrunner\IOSSwagflowRunner.class

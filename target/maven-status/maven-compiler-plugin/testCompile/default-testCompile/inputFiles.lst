@@ -7,6 +7,10 @@ C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\stepdefinitions
 C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\stepdefinitions\CheckoutSteps.java
 C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\stepdefinitions\LoingSteps.java
 C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\stepdefinitions\ProductSteps.java
-C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\testrunner\SwagflowTestRunner.java
+C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\testrunner\AndroidSwagflowTestRunner.java
+C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\testrunner\IOSSwagflowRunner.java
+C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\testrunner\LocalSwagflowTestRunner.java
+C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\utility\ActionMethods.java
+C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\utility\OSUtils.java
 C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\utility\PropertyReader.java
 C:\Users\sheik\eclipse-workspace\wipro\src\test\java\com\swaglab\utility\SessionManager.java

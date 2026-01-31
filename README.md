@@ -44,5 +44,11 @@ The test covers the following end-to-end user journey:
 
 ---
 
+## How to Execute the Tests
+1. Clone the repository:
+2. Configure device and Appium details in `config.properties`
+3. Start the Appium server
+4. Execute tests using Maven:
+
 ### Reports
 - Cucumber HTML report generated at: target/cucumber-report.html

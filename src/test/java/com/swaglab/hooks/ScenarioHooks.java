@@ -11,6 +11,7 @@ public class ScenarioHooks {
 	@Before
 	public void launchApp() throws MalformedURLException {
 		SessionManager.launchDriver();
+		
 	}
 	
 	@After
